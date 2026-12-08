@@ -14,6 +14,9 @@ def main() -> int:
     except FileNotFoundError:
         print("entry.txt not found next to main.py", file=sys.stderr)
         return 1
+    if not line.strip():
+        print("entry.txt is empty, nothing to deliver", file=sys.stderr)
+        return 1
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(line, encoding="utf-8")
